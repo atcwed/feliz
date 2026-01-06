@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Feliz Cumple Isa 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* Reset para celular */
+* { -webkit-tap-highlight-color: transparent; outline: none; }
+
+body {
+  margin: 0; height: 100vh;
+  background: linear-gradient(135deg, #fbd3e9, #bb377d);
+  display: flex; justify-content: center; align-items: center;
+  font-family: 'Quicksand', sans-serif; overflow: hidden;
+  touch-action: manipulation;
+}
+
+.contenedor {
+  width: 90vw; /* Ajuste automático a pantalla de cel */
+  max-width: 350px;
+  height: 550px;
+  perspective: 1500px;
+}
+
+.carta {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carta.abierta { transform: rotateY(-175deg); }
+
+.portada, .interior {
+  position: absolute; width: 100%; height: 100%;
+  border-radius: 20px; backface-visibility: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  padding: 25px; box-sizing: border-box;
+}
+
+/* PORTADA */
+.portada {
+  background: linear-gradient(135deg, #ff5e8a, #ff2f6d);
+  color: white; display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  border: 5px solid white;
+}
+.portada span { font-size: 5rem; margin-bottom: 10px; }
+.portada h2 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin: 0; }
+
+/* INTERIOR */
+.interior {
+  background: white; color: #444;
+  transform: rotateY(180deg);
+  display: flex; flex-direction: column;
+}
+
+h1 { 
+  text-align: center; color: #ff4081; 
+  font-family: 'Dancing Script', cursive; font-size: 2.2rem; margin: 0 0 15px 0;
+}
+
+.mensaje {
+  font-size: 1.05rem; line-height: 1.6; text-align: center;
+  flex-grow: 1; overflow-y: auto; /* Por si el texto es largo en cels pequeños */
+}
+
+.firma {
+  margin-top: 15px; text-align: right;
+  color: #ff4081; font-family: 'Dancing Script', cursive; font-size: 1.5rem;
+}
+
+/* Botón flotante para asegurar la música en móviles */
+#btnMusica {
+  background: #ff4081; color: white; border: none;
+  padding: 12px; border-radius: 50px; font-weight: bold;
+  margin-top: 10px; width: 100%; cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor" onclick="abrirCarta()">
+  <div class="carta" id="miCarta">
+
+    <div class="portada">
+      <span>💌</span>
+      <h2>Para Isa</h2>
+      <p>Toca para abrir ✨</p>
+    </div>
+
+    <div class="interior">
+      <h1>🎂 Feliz Cumpleaños Isa 🎉</h1>
+
+      <div class="mensaje">
+        Hoy celebro tu vida y agradezco a Dios por tu amistad 💖<br><br>
+        Gracias por ser mi mejor amiga, por tu apoyo sincero, por tu sonrisa y tu buen corazón 🌸<br><br>
+        Que Dios te bendiga siempre, que te guarde y te proteja, y que cada paso de tu vida esté lleno de paz, amor y felicidad 🙏✨<br><br>
+        Nunca olvides lo especial que eres y lo mucho que significas para mí 💕
+      </div>
+
+      <div class="firma">Con todo mi cariño 💌<br>Tu mejor amigo</div>
+      
+      <button id="btnMusica" onclick="reproducir(event)">🎵 ACTIVAR MÚSICA</button>
+    </div>
+
+  </div>
+</div>
+
+<audio id="musica" loop crossorigin="anonymous">
+  <source src="https://raw.githubusercontent.com/Anshul-Pandey/Birthday-Greeting/master/music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let cartaAbierta = false;
+
+function abrirCarta() {
+  if (cartaAbierta) return;
+  
+  const carta = document.getElementById('miCarta');
+  const musica = document.getElementById('musica');
+  
+  carta.classList.add('abierta');
+  cartaAbierta = true;
+
+  // Lanzar Confeti
+  lanzarConfeti();
+
+  // Intentar música (muchos celulares la bloquean hasta el segundo toque)
+  musica.play().catch(() => {
+    console.log("Música esperando toque manual en el botón.");
+  });
+}
+
+function reproducir(e) {
+  e.stopPropagation(); // Evita que la carta intente cerrarse
+  const musica = document.getElementById('musica');
+  const btn = document.getElementById('btnMusica');
+  
+  if (musica.paused) {
+    musica.play();
+    btn.innerText = "🎶 SONANDO...";
+    btn.style.background = "#4caf50";
+  }
+}
+
+function lanzarConfeti() {
+  var duration = 8 * 1000;
+  var end = Date.now() + duration;
+
+  (function frame() {
+    confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4081', '#ffffff'] });
+    confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4081', '#ffffff'] });
+    if (Date.now() < end) requestAnimationFrame(frame);
+  }());
+}
+</script>
+
+</body>
+</html>
